@@ -5,13 +5,14 @@ import Link from 'next/link';
 
 const blogPosts = [
   {
-    id: 12,
-    title: 'The Real Job Market in 2026: What Nobody Tells You (And What Actually Works)',
-    excerpt: 'Layoffs, AI hype, hundreds of applicants per role — the 2026 job market is brutal on paper. But people are still getting hired every day. Here\'s an honest breakdown of what the market actually looks like, what separates candidates who land offers, and the mindset that gets you through it.',
-    date: 'July 10, 2026',
-    readTime: '8 min read',
-    likes: 18,
-    category: 'Career Insights',
+      {
+    id: 14,
+    title: 'Continuous Learning, and the Certifications That Are Actually Worth It',
+    excerpt: 'Learning does not stop when the job starts. AWS Cloud Practitioner, the DataCamp Data Scientist Associate, and my Microsoft renewals were worth it because they match the work. Here is how I decide what to study, and what I leave alone.',
+    date: 'December 8, 2026',
+    readTime: '7 min read',
+    likes: 0,
+    category: 'Learning Journey',
     content: `
       <h2>Let's Talk About the Market Honestly</h2>
       <p>If you've been job searching in 2026, you've probably felt it: the market is <strong>harder than the headlines suggest</strong>. Layoffs haven't fully stopped. AI is reshaping what companies expect from data roles. And for every open position, there are often hundreds of qualified applicants — many with advanced degrees, production ML experience, and strong portfolios.</p>
