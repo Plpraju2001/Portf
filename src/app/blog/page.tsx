@@ -5,7 +5,6 @@ import Link from 'next/link';
 
 const blogPosts = [
   {
-      {
     id: 14,
     title: 'Continuous Learning, and the Certifications That Are Actually Worth It',
     excerpt: 'Learning does not stop when the job starts. AWS Cloud Practitioner, the DataCamp Data Scientist Associate, and my Microsoft renewals were worth it because they match the work. Here is how I decide what to study, and what I leave alone.',
@@ -13,6 +12,60 @@ const blogPosts = [
     readTime: '7 min read',
     likes: 0,
     category: 'Learning Journey',
+    content: `
+      <h2>The work keeps moving</h2>
+      <p>A normal week is enough to remind me of this. A tool gets an update. A question comes in that last year's answer does not quite cover. A dataset is messier than the example I once studied. None of that is a crisis. It is just the job. Data science stays useful only if I stay close to it.</p>
+
+      <p>Continuous learning, for me, is not a pile of courses and it is not a race. It is a quiet habit. I read a little. I try an idea on a real problem. I write down what I understood so I still have it next month. Some weeks that looks like a course. Some weeks it looks like a hard SQL question at work. Both count.</p>
+
+      <h2>Do certifications matter?</h2>
+      <p>Sometimes yes. Sometimes they are only expensive stickers. I do not say that to be harsh. I say it because I have watched people spend months collecting badges, then struggle to tell one clear story about their work. A certificate can support you. It cannot replace the work.</p>
+
+      <p>A certification is worth doing when three things are true.</p>
+
+      <h2>It matches the work</h2>
+      <p>The best time to study something is when you already use it, or you are about to use it. That is why I kept my Power BI Data Analyst and Azure Database Administrator certifications current. Dashboards and dependable data infrastructure are part of how I help a team. I was not collecting logos. I was making sure I still knew the current way those tools are used.</p>
+
+      <p>The same idea is why I completed <strong>AWS Certified Cloud Practitioner</strong> and the <strong>DataCamp Data Scientist Associate</strong>. Cloud work shows up in the pipelines and platforms I use, so a clear foundation in AWS was worth the time. The DataCamp certificate sat next to the analysis I already do: asking a better question, cleaning the data, and explaining the result. Neither one was a decoration. Each one lined up with a skill I wanted to keep sharp.</p>
+
+      <p>If a certificate has nothing to do with the problems in front of you, it will look busy on a profile and stay quiet in a conversation. Busy is not the same as ready.</p>
+
+      <h2>You can explain it in plain language</h2>
+      <p>After the exam, you should be able to say what changed in your work. Not the syllabus. The change. Maybe you build a cleaner dashboard. Maybe you design a database with fewer surprises. Maybe you finally understand why a number moved.</p>
+
+      <p>People remember that story. They do not remember a long grid of badges. If you cannot tell the story, the certificate is still only a line on a page.</p>
+
+      <h2>You would still choose it when it expires</h2>
+      <p>Renewal is a small, honest test. The tool moved forward. You decide whether you will move with it. When I renewed the Power BI and Azure certifications, and when I earned AWS Cloud Practitioner and the DataCamp Data Scientist Associate, the point was not a longer list. The point was to stay current on purpose, instead of hoping old knowledge would keep stretching.</p>
+
+      <h2>What I would skip</h2>
+      <p>I would skip a stack of certificates in topics I never touch. Five badges in one month can look productive. They do not show judgment. Time is limited. One certificate next to a real project is stronger than five certificates sitting alone.</p>
+
+      <p>I would also skip studying only to calm the feeling that everyone else is ahead. That feeling is common. It is a poor teacher. Learn the thing your work is asking for. Let other people's lists stay their lists.</p>
+
+      <h2>An order that has worked for me</h2>
+      <p>First I learn the idea until I can use it on a messy problem, not a perfect demo. Then, if a respected certificate covers that same ground, I take it. The exam becomes a review, not a rescue. After that I put the work where someone can see it: a project, a short write-up, a result I can talk through.</p>
+
+      <p>Certificates can open a door. They do not walk through it. The walking is the pipeline you built, the model you watched after it went live, the dashboard someone actually used, the mistake you fixed and can explain without hiding.</p>
+
+      <h2>If you are choosing what to study next</h2>
+      <p>If you are early in your career, one or two well-chosen certificates can help you get the first conversation. Pick them the way you would pick a tool for a job, not the way you would pick decorations.</p>
+
+      <p>If you already have experience, keep the credentials that still match your work, and spend the rest of your learning time on problems that are slightly too hard. That stretch is where the real skill shows up.</p>
+
+      <p>I am still doing both. I keep AWS Cloud Practitioner, the DataCamp Data Scientist Associate, and the Microsoft credentials that support my work, and I keep a quieter habit beside them: learn something this month that I can use. That is the part that adds up.</p>
+
+      <p>If you are stuck, start with the work in front of you. What do you wish you could do more cleanly? Follow that. A certificate can come along for the walk. It should not be the whole trip.</p>
+    `
+  },
+  {
+    id: 12,
+    title: 'The Real Job Market in 2026: What Nobody Tells You (And What Actually Works)',
+    excerpt: 'Layoffs, AI hype, hundreds of applicants per role — the 2026 job market is brutal on paper. But people are still getting hired every day. Here\'s an honest breakdown of what the market actually looks like, what separates candidates who land offers, and the mindset that gets you through it.',
+    date: 'July 10, 2026',
+    readTime: '8 min read',
+    likes: 18,
+    category: 'Career Insights',
     content: `
       <h2>Let's Talk About the Market Honestly</h2>
       <p>If you've been job searching in 2026, you've probably felt it: the market is <strong>harder than the headlines suggest</strong>. Layoffs haven't fully stopped. AI is reshaping what companies expect from data roles. And for every open position, there are often hundreds of qualified applicants — many with advanced degrees, production ML experience, and strong portfolios.</p>

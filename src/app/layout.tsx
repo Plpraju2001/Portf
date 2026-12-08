@@ -16,17 +16,30 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://plpraju.com"),
+  alternates: {
+    canonical: "/",
+  },
   title: "Lakshmipathiraju Pericharla - Data Scientist Portfolio",
-  description: "Data Scientist with 5 years of experience specializing in machine learning, ML lifecycle management, and production systems. Currently at Scale AI, previously at American Express. Expert in building and deploying ML models at scale.",
+  description: "Data Scientist portfolio with projects, experience, and writing on continuous learning, certifications, and production analytics.",
   openGraph: {
     title: "Lakshmipathiraju Pericharla - Data Scientist",
-    description: "Data Scientist with 5 years of experience specializing in machine learning, ML lifecycle management, and production systems. Currently at Scale AI, previously at American Express.",
+    description: "Projects, experience, and writing on continuous learning, certifications, and production analytics.",
     type: "website",
+    url: "https://plpraju.com",
+    images: [
+      {
+        url: "https://plpraju.com/profile_picture.jpg",
+        width: 900,
+        height: 900,
+        alt: "Lakshmipathiraju Pericharla",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Lakshmipathiraju Pericharla - Data Scientist",
-    description: "Data Scientist with 5 years of experience specializing in machine learning, ML lifecycle management, and production systems.",
+    description: "Projects, experience, and writing on continuous learning, certifications, and production analytics.",
   },
   icons: {
     icon: '/plp-favicon.svg',
@@ -34,14 +47,9 @@ export const metadata: Metadata = {
   robots: {
     index: false,
     follow: false,
-    noarchive: true,
-    nosnippet: true,
-    noimageindex: true,
     googleBot: {
       index: false,
       follow: false,
-      noarchive: true,
-      nosnippet: true,
       noimageindex: true,
     },
   },
@@ -60,9 +68,13 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
-        <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
-        <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+        <meta name="robots" content="noindex, nofollow" />
+        <meta name="googlebot" content="noindex, nofollow, noimageindex" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "if(location.protocol==='http:')location.replace('https://'+location.host+location.pathname+location.search+location.hash);",
+          }}
+        />
       </head>
       <body
         className={`${inter.variable} ${jetbrainsMono.variable} antialiased`}

@@ -1,5 +1,14 @@
 export const blogPosts = [
   {
+    id: 14,
+    title: 'Continuous Learning, and the Certifications That Are Actually Worth It',
+    excerpt: 'Learning does not stop when the job starts. AWS Cloud Practitioner, the DataCamp Data Scientist Associate, and my Microsoft renewals were worth it because they match the work. Here is how I decide what to study, and what I leave alone.',
+    date: 'December 8, 2026',
+    readTime: '7 min read',
+    likes: 0,
+    category: 'Learning Journey',
+  },
+  {
     id: 12,
     title: 'The Real Job Market in 2026: What Nobody Tells You (And What Actually Works)',
     excerpt: 'Layoffs, AI hype, hundreds of applicants per role — the 2026 job market is brutal on paper. But people are still getting hired every day. Here\'s an honest breakdown of what the market actually looks like, what separates candidates who land offers, and the mindset that gets you through it.',

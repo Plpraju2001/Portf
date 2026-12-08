@@ -1,10 +1,5 @@
-# Block all search engines from indexing this site
-User-agent: *
-allow: /
-
-# Specifically block major search engines
-User-agent: Googlebot
-allow: /
+# LinkedIn may read the page for link previews.
+# Search engines may not index the site.
 
 User-agent: LinkedInBot
 Allow: /
@@ -15,11 +10,29 @@ Disallow: /
 User-agent: Googlebot-Image
 Disallow: /
 
+User-agent: Googlebot-News
+Disallow: /
+
+User-agent: Googlebot-Video
+Disallow: /
+
+User-agent: AdsBot-Google
+Disallow: /
+
 User-agent: Bingbot
+Disallow: /
+
+User-agent: Slurp
+Disallow: /
+
+User-agent: DuckDuckBot
+Disallow: /
+
+User-agent: Baiduspider
+Disallow: /
+
+User-agent: YandexBot
 Disallow: /
 
 User-agent: *
 Disallow: /
-
-# No sitemap
-# Sitemap: (intentionally left blank)
