@@ -84,20 +84,20 @@ PremiumSectionBackground.displayName = 'PremiumSectionBackground';
 export const PremiumHeroBackground = memo(() => (
   <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
     <div className="absolute inset-0 theme-hero-gradient" />
-    <CinematicField variant="light" />
-    <div className="cine-shafts" />
-    <div className="absolute inset-0 premium-grid opacity-25" />
+    <CinematicField variant="dark" />
+    <div className="cine-shafts cine-shafts-dark" />
+    <div className="absolute inset-0 premium-grid-light opacity-[0.08]" />
     <motion.div
-      className="absolute -top-[12%] left-[8%] w-[48vw] max-w-[640px] h-[48vw] max-h-[640px] rounded-full bg-gradient-to-br from-sky-300/30 via-blue-400/10 to-transparent blur-3xl"
-      animate={{ x: [0, 36, 0], y: [0, -24, 0], scale: [1, 1.08, 1] }}
-      transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
+      className="absolute top-[8%] right-[8%] w-[46vw] max-w-[620px] h-[46vw] max-h-[620px] rounded-full bg-sky-400/25 blur-[90px]"
+      animate={{ scale: [1, 1.12, 1], opacity: [0.55, 0.9, 0.55] }}
+      transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
     />
     <motion.div
-      className="absolute bottom-[0%] right-[-4%] w-[42vw] max-w-[560px] h-[42vw] max-h-[560px] rounded-full bg-gradient-to-tl from-indigo-400/20 via-violet-300/10 to-transparent blur-3xl"
-      animate={{ x: [0, -28, 0], y: [0, 20, 0], scale: [1, 1.1, 1] }}
-      transition={{ duration: 26, repeat: Infinity, ease: 'easeInOut' }}
+      className="absolute bottom-[-8%] left-[6%] w-[40vw] max-w-[520px] h-[40vw] max-h-[520px] rounded-full bg-violet-500/20 blur-[90px]"
+      animate={{ scale: [1, 1.08, 1], opacity: [0.4, 0.7, 0.4] }}
+      transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
     />
-    <div className="cine-vignette" />
+    <div className="cine-vignette cine-vignette-dark" />
   </div>
 ));
 PremiumHeroBackground.displayName = 'PremiumHeroBackground';

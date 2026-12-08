@@ -630,7 +630,7 @@ const Header = () => {
   return (
     <motion.header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled ? 'premium-glass-nav shadow-sm' : 'bg-transparent'
+        isScrolled ? 'premium-glass-nav shadow-sm' : 'nav-on-film'
       }`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
@@ -639,8 +639,8 @@ const Header = () => {
       <nav className="container mx-auto px-6 py-3.5 max-w-6xl">
         <div className="flex justify-between items-center">
           <a href="#" className="group min-w-0">
-            <div className="text-sm font-semibold text-[#1d1d1f] tracking-tight truncate">Lakshmipathiraju Pericharla</div>
-            <div className="text-xs text-[#86868b] font-medium">Data Scientist</div>
+            <div className="nav-brand text-sm font-semibold tracking-tight truncate">Lakshmipathiraju Pericharla</div>
+            <div className="nav-brand-sub text-xs font-medium">Data Scientist</div>
           </a>
           <div className="hidden lg:flex items-center gap-7">
             {['About', 'Projects', 'Experience', 'Education', 'Contact'].map((item) => (
@@ -655,7 +655,7 @@ const Header = () => {
               href="https://github.com/Plpraju2001"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 text-[#424245] hover:text-[#1d1d1f] transition-colors rounded-lg hover:bg-black/[0.04]"
+              className="nav-icon p-2 transition-colors rounded-lg"
               aria-label="GitHub"
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -666,7 +666,7 @@ const Header = () => {
               href="https://linkedin.com/in/pericharla2k1"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 text-[#424245] hover:text-[#0066cc] transition-colors rounded-lg hover:bg-black/[0.04]"
+              className="nav-icon p-2 transition-colors rounded-lg"
               aria-label="LinkedIn"
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -685,7 +685,7 @@ const Hero = () => {
   const profileImage = '/profile_picture.jpg?v=4';
 
   return (
-    <section className="theme-hero min-h-screen flex items-center relative overflow-hidden pt-24 lg:pt-20">
+    <section className="theme-hero cine-hero min-h-screen flex items-center relative overflow-hidden pt-24 lg:pt-20">
       <PremiumHeroBackground />
       <DataScienceWatermarks />
 
@@ -705,14 +705,14 @@ const Hero = () => {
             <p className="premium-hero-subtitle mb-5 max-w-xl mx-auto lg:mx-0">
               Production machine learning and analytics at enterprise scale.
             </p>
-            <p className="text-base text-[#86868b] max-w-xl mx-auto lg:mx-0 mb-2 leading-relaxed">
+            <p className="text-base text-slate-300 max-w-xl mx-auto lg:mx-0 mb-2 leading-relaxed">
               Five years building end-to-end ML systems — currently at GDIT delivering healthcare analytics
               with Python, SQL, Snowflake, and Databricks.
             </p>
             <HeroStatPills />
             <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start mt-8">
               <PremiumButton href="#projects">View work</PremiumButton>
-              <PremiumButton href="#contact" variant="secondary">Contact</PremiumButton>
+              <PremiumButton href="#contact" variant="secondary" light>Contact</PremiumButton>
             </div>
           </motion.div>
 
@@ -722,7 +722,7 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="pro-hero-photo cine-portrait w-full max-w-[320px]">
+            <div className="pro-hero-photo cine-portrait w-full max-w-[360px]">
               {!imageError ? (
                 <img
                   src={profileImage}
@@ -740,11 +740,11 @@ const Hero = () => {
               )}
             </div>
             <div className="pro-hero-photo-cap text-center lg:text-right mt-5 w-full max-w-[300px]">
-              <p className="text-sm font-semibold text-[#1d1d1f] leading-snug">
+              <p className="text-sm font-semibold text-white leading-snug">
                 General Dynamics Information Technology
               </p>
-              <p className="text-sm text-[#0066cc] font-medium mt-1">Data Scientist</p>
-              <p className="text-xs text-[#86868b] mt-1">Massachusetts, United States · Remote</p>
+              <p className="text-sm text-sky-300 font-medium mt-1">Data Scientist</p>
+              <p className="text-xs text-slate-300 mt-1">Massachusetts, United States · Remote</p>
             </div>
           </motion.div>
         </div>
