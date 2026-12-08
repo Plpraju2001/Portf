@@ -1339,9 +1339,7 @@ const Blog = () => {
             viewport={{ once: true }}
           >
             <div className="flex flex-wrap gap-2 mb-6">
-              {['Causal Inference', 'Marketing Analytics', 'Econometrics', 'A/B Testing'].map((tag) => (
-                <span key={tag} className="tag-pill">{tag}</span>
-              ))}
+              <span className="tag-pill">{latestPost.category}</span>
             </div>
 
             <p className="text-xs font-semibold uppercase tracking-wider text-[#0071e3] mb-2">Latest · {latestPost.date}</p>
