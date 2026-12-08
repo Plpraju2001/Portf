@@ -1,28 +1,28 @@
 # Block all search engines from indexing this site
 User-agent: *
-Disallow: /
+allow: /
 
 # Specifically block major search engines
 User-agent: Googlebot
-Disallow: /
+allow: /
 
 User-agent: Googlebot-Image
-Disallow: /
+allow: /
 
 User-agent: Bingbot
-Disallow: /
+allow: /
 
 User-agent: Slurp
-Disallow: /
+allow: /
 
 User-agent: DuckDuckBot
-Disallow: /
+allow: /
 
 User-agent: Baiduspider
-Disallow: /
+allow: /
 
 User-agent: YandexBot
-Disallow: /
+allow: /
 
 # No sitemap
 # Sitemap: (intentionally left blank)
