@@ -977,7 +977,7 @@ body::after {
 }
 
 .cine-shafts-dark {
-  opacity: 0.8;
+  opacity: 1;
   mix-blend-mode: screen;
   background: repeating-conic-gradient(
     from 210deg at 70% -8%,
@@ -987,6 +987,78 @@ body::after {
     rgba(255, 255, 255, 0.28) 8.8deg,
     transparent 11deg
   );
+}
+
+.cine-beam {
+  position: absolute;
+  top: -20%;
+  left: 18%;
+  width: 28%;
+  height: 150%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(125, 211, 252, 0.05) 30%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(125, 211, 252, 0.08) 70%,
+    transparent 100%
+  );
+  filter: blur(6px);
+  transform: rotate(18deg);
+  transform-origin: top center;
+  mix-blend-mode: screen;
+  animation: cineBeam 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.cine-beam-2 {
+  left: 58%;
+  width: 14%;
+  opacity: 0.75;
+  animation-delay: -3.5s;
+  animation-duration: 11s;
+}
+
+.cine-orbit {
+  position: absolute;
+  right: 7%;
+  top: 16%;
+  width: min(520px, 46vw);
+  height: min(520px, 46vw);
+  border-radius: 50%;
+  border: 1px solid rgba(186, 230, 253, 0.45);
+  box-shadow:
+    0 0 60px rgba(56, 189, 248, 0.45),
+    inset 0 0 80px rgba(56, 189, 248, 0.18);
+  animation: cineOrbitPulse 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.cine-orbit::before,
+.cine-orbit::after {
+  content: "";
+  position: absolute;
+  inset: -22px;
+  border-radius: 50%;
+  border: 1px solid rgba(196, 181, 253, 0.35);
+  animation: cineRim 22s linear infinite;
+}
+
+.cine-orbit::after {
+  inset: 28px;
+  border-style: dashed;
+  animation-duration: 36s;
+  animation-direction: reverse;
+}
+
+@keyframes cineBeam {
+  0%, 100% { transform: rotate(16deg) translateX(0); opacity: 0.65; }
+  50% { transform: rotate(24deg) translateX(-3%); opacity: 1; }
+}
+
+@keyframes cineOrbitPulse {
+  0%, 100% { transform: scale(1); opacity: 0.75; }
+  50% { transform: scale(1.04); opacity: 1; }
 }
 
 .cine-vignette {
@@ -1088,6 +1160,10 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   body::after,
   .cine-shafts,
+  .cine-beam,
+  .cine-orbit,
+  .cine-orbit::before,
+  .cine-orbit::after,
   .cine-portrait,
   .gradient-text {
     animation: none;

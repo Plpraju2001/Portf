@@ -86,6 +86,9 @@ export const PremiumHeroBackground = memo(() => (
     <div className="absolute inset-0 theme-hero-gradient" />
     <CinematicField variant="dark" />
     <div className="cine-shafts cine-shafts-dark" />
+    <div className="cine-beam" />
+    <div className="cine-beam cine-beam-2" />
+    <div className="cine-orbit" aria-hidden />
     <div className="absolute inset-0 premium-grid-light opacity-[0.08]" />
     <motion.div
       className="absolute top-[8%] right-[8%] w-[46vw] max-w-[620px] h-[46vw] max-h-[620px] rounded-full bg-sky-400/25 blur-[90px]"

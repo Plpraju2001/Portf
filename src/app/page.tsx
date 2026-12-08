@@ -565,7 +565,6 @@ const DataScienceWatermarks = memo(() => {
   const allWatermarks = useMemo(() => [
     { type: 'scatter', x: 74, y: 16, delay: 0.2 },
     { type: 'bar', x: 82, y: 40, delay: 0.45 },
-    { type: 'pie', x: 40, y: 72, delay: 0.7 },
   ], []);
 
   const watermarks = useMemo(() => (

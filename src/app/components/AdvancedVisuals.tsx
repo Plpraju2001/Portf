@@ -57,15 +57,15 @@ export const CinematicField = memo(({ variant = 'light' }: { variant?: 'light' |
 
     const seed = () => {
       const mobile = window.innerWidth < 768;
-      const count = mobile ? 26 : variant === 'dark' ? 64 : 48;
+      const count = mobile ? 36 : variant === 'dark' ? 110 : 48;
       motes = Array.from({ length: count }, () => ({
         x: Math.random(),
         y: Math.random(),
         z: Math.random(),
-        vx: (Math.random() - 0.5) * 0.00032,
-        vy: -0.0001 - Math.random() * 0.00022,
-        r: 0.7 + Math.random() * 2.2,
-        hue: 200 + Math.random() * (variant === 'dark' ? 70 : 36),
+        vx: (Math.random() - 0.5) * (variant === 'dark' ? 0.0007 : 0.00032),
+        vy: variant === 'dark' ? -0.00025 - Math.random() * 0.00055 : -0.0001 - Math.random() * 0.00022,
+        r: variant === 'dark' ? 1.1 + Math.random() * 3.4 : 0.7 + Math.random() * 2.2,
+        hue: 190 + Math.random() * (variant === 'dark' ? 80 : 36),
         tw: Math.random() * Math.PI * 2,
       }));
     };
@@ -89,10 +89,58 @@ export const CinematicField = memo(({ variant = 'light' }: { variant?: 'light' |
       ctx.fillRect(0, 0, w, h);
 
       const wash2 = ctx.createRadialGradient(w * 0.12, h * 0.9, 0, w * 0.12, h * 0.9, w * 0.45);
-      wash2.addColorStop(0, variant === 'dark' ? 'rgba(56, 189, 248, 0.16)' : 'rgba(125, 211, 252, 0.22)');
+      wash2.addColorStop(0, variant === 'dark' ? 'rgba(56, 189, 248, 0.28)' : 'rgba(125, 211, 252, 0.22)');
       wash2.addColorStop(1, 'rgba(255, 255, 255, 0)');
       ctx.fillStyle = wash2;
       ctx.fillRect(0, 0, w, h);
+
+      if (variant === 'dark') {
+        ctx.save();
+        ctx.translate(w * 0.82, -h * 0.08);
+        ctx.rotate(-0.35 + Math.sin(time * 0.12) * 0.06);
+        for (let i = 0; i < 9; i++) {
+          const ray = ctx.createLinearGradient(0, 0, 0, h * 1.45);
+          const hot = i % 3 === 0;
+          ray.addColorStop(0, hot ? 'rgba(255, 255, 255, 0.28)' : 'rgba(125, 211, 252, 0.2)');
+          ray.addColorStop(0.4, 'rgba(59, 130, 246, 0.06)');
+          ray.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = ray;
+          ctx.fillRect(-8, 0, hot ? 22 : 10, h * 1.4);
+          ctx.rotate(0.075);
+        }
+        ctx.restore();
+
+        for (let i = 0; i < 9; i++) {
+          const bx = w * (0.08 + (i % 5) * 0.18 + Math.sin(time * 0.25 + i) * 0.02);
+          const by = h * (0.12 + Math.floor(i / 5) * 0.42 + Math.cos(time * 0.2 + i) * 0.03);
+          const br = 55 + (i % 4) * 36;
+          const bokeh = ctx.createRadialGradient(bx, by, 0, bx, by, br);
+          bokeh.addColorStop(0, `rgba(${i % 2 ? '167, 139, 250' : '125, 211, 252'}, 0.16)`);
+          bokeh.addColorStop(0.45, `rgba(56, 189, 248, 0.05)`);
+          bokeh.addColorStop(1, 'rgba(56, 189, 248, 0)');
+          ctx.fillStyle = bokeh;
+          ctx.beginPath();
+          ctx.arc(bx, by, br, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const fx = w * 0.73;
+        const fy = h * (0.42 + Math.sin(time * 0.3) * 0.015);
+        const core = ctx.createRadialGradient(fx, fy, 0, fx, fy, 90);
+        core.addColorStop(0, 'rgba(255, 255, 255, 0.55)');
+        core.addColorStop(0.2, 'rgba(186, 230, 253, 0.28)');
+        core.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = core;
+        ctx.beginPath();
+        ctx.arc(fx, fy, 90, 0, Math.PI * 2);
+        ctx.fill();
+        const spike = ctx.createLinearGradient(fx - w * 0.28, fy, fx + w * 0.22, fy);
+        spike.addColorStop(0, 'rgba(125, 211, 252, 0)');
+        spike.addColorStop(0.5, 'rgba(255, 255, 255, 0.55)');
+        spike.addColorStop(1, 'rgba(167, 139, 250, 0)');
+        ctx.fillStyle = spike;
+        ctx.fillRect(fx - w * 0.28, fy - 2, w * 0.5, 4);
+      }
 
       const streakY = h * (0.36 + Math.sin(time * 0.17) * 0.035);
       const streak = ctx.createLinearGradient(0, streakY, w, streakY);
@@ -125,7 +173,7 @@ export const CinematicField = memo(({ variant = 'light' }: { variant?: 'light' |
         const py = m.y * h;
         const radius = m.r * depth * (mobile ? 1.15 : 1.7);
         const pulse = 0.55 + Math.sin(time * 1.35 + m.tw) * 0.45;
-        const alpha = (variant === 'dark' ? 0.62 : 0.42) * pulse * depth;
+        const alpha = (variant === 'dark' ? 0.85 : 0.42) * pulse * depth;
         const glow = ctx.createRadialGradient(px, py, 0, px, py, radius * 7);
         const light = variant === 'dark' ? 74 : 56;
         glow.addColorStop(0, `hsla(${m.hue}, 92%, ${light}%, ${alpha})`);
