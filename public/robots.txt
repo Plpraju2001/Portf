@@ -6,23 +6,20 @@ allow: /
 User-agent: Googlebot
 allow: /
 
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: Googlebot
+Disallow: /
+
 User-agent: Googlebot-Image
-allow: /
+Disallow: /
 
 User-agent: Bingbot
-allow: /
+Disallow: /
 
-User-agent: Slurp
-allow: /
-
-User-agent: DuckDuckBot
-allow: /
-
-User-agent: Baiduspider
-allow: /
-
-User-agent: YandexBot
-allow: /
+User-agent: *
+Disallow: /
 
 # No sitemap
 # Sitemap: (intentionally left blank)
