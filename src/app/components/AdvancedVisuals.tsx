@@ -17,6 +17,174 @@ export const ScrollProgressBar = memo(() => {
 });
 ScrollProgressBar.displayName = 'ScrollProgressBar';
 
+/* ─── Cinematic particle field: depth, bloom, anamorphic streak ─── */
+export const CinematicField = memo(({ variant = 'light' }: { variant?: 'light' | 'dark' }) => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let raf = 0;
+    let running = true;
+    let w = 0;
+    let h = 0;
+
+    type Mote = {
+      x: number;
+      y: number;
+      z: number;
+      vx: number;
+      vy: number;
+      r: number;
+      hue: number;
+      tw: number;
+    };
+
+    let motes: Mote[] = [];
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      w = canvas.offsetWidth;
+      h = canvas.offsetHeight;
+      canvas.width = Math.max(1, Math.floor(w * dpr));
+      canvas.height = Math.max(1, Math.floor(h * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const seed = () => {
+      const mobile = window.innerWidth < 768;
+      const count = mobile ? 26 : variant === 'dark' ? 64 : 48;
+      motes = Array.from({ length: count }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        z: Math.random(),
+        vx: (Math.random() - 0.5) * 0.00032,
+        vy: -0.0001 - Math.random() * 0.00022,
+        r: 0.7 + Math.random() * 2.2,
+        hue: 200 + Math.random() * (variant === 'dark' ? 70 : 36),
+        tw: Math.random() * Math.PI * 2,
+      }));
+    };
+
+    const draw = (t: number) => {
+      if (!running && !reduce) return;
+      ctx.clearRect(0, 0, w, h);
+      const time = t * 0.001;
+
+      const wash = ctx.createRadialGradient(w * 0.74, h * 0.12, 0, w * 0.74, h * 0.12, Math.max(w, h) * 0.62);
+      if (variant === 'dark') {
+        wash.addColorStop(0, 'rgba(56, 140, 255, 0.28)');
+        wash.addColorStop(0.42, 'rgba(109, 70, 220, 0.1)');
+        wash.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      } else {
+        wash.addColorStop(0, 'rgba(96, 165, 250, 0.34)');
+        wash.addColorStop(0.38, 'rgba(167, 139, 250, 0.1)');
+        wash.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      }
+      ctx.fillStyle = wash;
+      ctx.fillRect(0, 0, w, h);
+
+      const wash2 = ctx.createRadialGradient(w * 0.12, h * 0.9, 0, w * 0.12, h * 0.9, w * 0.45);
+      wash2.addColorStop(0, variant === 'dark' ? 'rgba(56, 189, 248, 0.16)' : 'rgba(125, 211, 252, 0.22)');
+      wash2.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = wash2;
+      ctx.fillRect(0, 0, w, h);
+
+      const streakY = h * (0.36 + Math.sin(time * 0.17) * 0.035);
+      const streak = ctx.createLinearGradient(0, streakY, w, streakY);
+      streak.addColorStop(0, 'rgba(125, 211, 252, 0)');
+      streak.addColorStop(0.32, variant === 'dark' ? 'rgba(125, 211, 252, 0.45)' : 'rgba(59, 130, 246, 0.22)');
+      streak.addColorStop(0.5, 'rgba(255, 255, 255, 0.72)');
+      streak.addColorStop(0.68, variant === 'dark' ? 'rgba(196, 181, 253, 0.4)' : 'rgba(99, 102, 241, 0.18)');
+      streak.addColorStop(1, 'rgba(125, 211, 252, 0)');
+      ctx.fillStyle = streak;
+      ctx.fillRect(0, streakY - 1.1, w, 2.2);
+
+      const flare = ctx.createLinearGradient(0, streakY - 22, 0, streakY + 22);
+      flare.addColorStop(0, 'rgba(147, 197, 253, 0)');
+      flare.addColorStop(0.5, variant === 'dark' ? 'rgba(186, 230, 253, 0.2)' : 'rgba(147, 197, 253, 0.14)');
+      flare.addColorStop(1, 'rgba(147, 197, 253, 0)');
+      ctx.fillStyle = flare;
+      ctx.fillRect(w * 0.08, streakY - 22, w * 0.84, 44);
+
+      const mobile = w < 768;
+      for (const m of motes) {
+        if (!reduce) {
+          m.x += m.vx * (0.35 + m.z);
+          m.y += m.vy * (0.35 + m.z);
+          if (m.y < -0.06) m.y = 1.06;
+          if (m.x < -0.06) m.x = 1.06;
+          if (m.x > 1.06) m.x = -0.06;
+        }
+        const depth = 0.3 + m.z * 0.95;
+        const px = m.x * w;
+        const py = m.y * h;
+        const radius = m.r * depth * (mobile ? 1.15 : 1.7);
+        const pulse = 0.55 + Math.sin(time * 1.35 + m.tw) * 0.45;
+        const alpha = (variant === 'dark' ? 0.62 : 0.42) * pulse * depth;
+        const glow = ctx.createRadialGradient(px, py, 0, px, py, radius * 7);
+        const light = variant === 'dark' ? 74 : 56;
+        glow.addColorStop(0, `hsla(${m.hue}, 92%, ${light}%, ${alpha})`);
+        glow.addColorStop(0.28, `hsla(${m.hue}, 88%, 72%, ${alpha * 0.4})`);
+        glow.addColorStop(1, `hsla(${m.hue}, 80%, 70%, 0)`);
+        ctx.beginPath();
+        ctx.fillStyle = glow;
+        ctx.arc(px, py, radius * 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.fillStyle = `hsla(${m.hue}, 100%, ${variant === 'dark' ? 94 : 99}%, ${Math.min(0.95, alpha + 0.28)})`;
+        ctx.arc(px, py, Math.max(0.55, radius * 0.42), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (running && !reduce) raf = requestAnimationFrame(draw);
+    };
+
+    resize();
+    seed();
+    raf = requestAnimationFrame(draw);
+
+    const onResize = () => {
+      resize();
+      seed();
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+
+    const io = new IntersectionObserver(([entry]) => {
+      const visible = entry.isIntersecting;
+      if (visible && !running) {
+        running = true;
+        raf = requestAnimationFrame(draw);
+      } else if (!visible) {
+        running = false;
+        cancelAnimationFrame(raf);
+      }
+    });
+    io.observe(canvas);
+
+    return () => {
+      running = false;
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', onResize);
+      io.disconnect();
+    };
+  }, [variant]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="absolute inset-0 h-full w-full pointer-events-none"
+      aria-hidden
+    />
+  );
+});
+CinematicField.displayName = 'CinematicField';
+
 /* ─── Neural network canvas background ─── */
 export const NeuralNetworkBackground = memo(({ density = 1 }: { density?: number }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);

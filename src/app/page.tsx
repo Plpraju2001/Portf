@@ -23,9 +23,9 @@ const BarChartWatermark = ({ delay = 0 }: { delay?: number }) => (
     viewBox="0 0 140 90"
     className="drop-shadow-lg"
     style={{ filter: 'drop-shadow(0 4px 12px rgba(59, 130, 246, 0.2))', willChange: 'transform', transform: 'translate3d(0,0,0)' }}
-    initial={{ opacity: 0.12, scale: 1 }}
+    initial={{ opacity: 0.72, scale: 1 }}
     animate={{ 
-      opacity: [0.12, 0.2, 0.12],
+      opacity: [0.72, 0.92, 0.72],
       y: [0, -8, 0],
       scale: [1, 1.05, 1],
     }}
@@ -106,9 +106,9 @@ const ScatterPlotWatermark = ({ delay = 0 }: { delay?: number }) => (
     viewBox="0 0 130 100"
     className="drop-shadow-lg"
     style={{ filter: 'drop-shadow(0 4px 12px rgba(139, 92, 246, 0.2))' }}
-    initial={{ opacity: 0.12, scale: 1 }}
+    initial={{ opacity: 0.72, scale: 1 }}
     animate={{ 
-      opacity: [0.12, 0.2, 0.12],
+      opacity: [0.72, 0.92, 0.72],
       scale: [1, 1.05, 1],
       rotate: [0, 2, 0],
     }}
@@ -156,9 +156,9 @@ const BoxPlotWatermark = ({ delay = 0 }: { delay?: number }) => (
     viewBox="0 0 120 90"
     className="drop-shadow-lg"
     style={{ filter: 'drop-shadow(0 4px 12px rgba(236, 72, 153, 0.2))' }}
-    initial={{ opacity: 0.12, scale: 1 }}
+    initial={{ opacity: 0.72, scale: 1 }}
     animate={{ 
-      opacity: [0.12, 0.2, 0.12],
+      opacity: [0.72, 0.92, 0.72],
       x: [0, 5, 0],
       scale: [1, 1.03, 1],
     }}
@@ -206,9 +206,9 @@ const CorrelationMatrixWatermark = ({ delay = 0 }: { delay?: number }) => (
     viewBox="0 0 110 110"
     className="drop-shadow-lg"
     style={{ filter: 'drop-shadow(0 4px 12px rgba(16, 185, 129, 0.2))' }}
-    initial={{ opacity: 0.12, rotate: 0, scale: 1 }}
+    initial={{ opacity: 0.72, rotate: 0, scale: 1 }}
     animate={{ 
-      opacity: [0.12, 0.2, 0.12],
+      opacity: [0.72, 0.92, 0.72],
       rotate: [0, 5, 0],
       scale: [1, 1.04, 1],
     }}
@@ -266,9 +266,9 @@ const TimeSeriesWatermark = ({ delay = 0 }: { delay?: number }) => (
     viewBox="0 0 150 85"
     className="drop-shadow-lg"
     style={{ filter: 'drop-shadow(0 4px 12px rgba(59, 130, 246, 0.2))' }}
-    initial={{ opacity: 0.12, pathLength: 1 }}
+    initial={{ opacity: 0.72, pathLength: 1 }}
     animate={{ 
-      opacity: [0.12, 0.2, 0.12],
+      opacity: [0.72, 0.92, 0.72],
       pathLength: [0.8, 1, 0.8],
       y: [0, -5, 0],
     }}
@@ -325,9 +325,9 @@ const HistogramWatermark = ({ delay = 0 }: { delay?: number }) => (
     viewBox="0 0 130 90"
     className="drop-shadow-lg"
     style={{ filter: 'drop-shadow(0 4px 12px rgba(139, 92, 246, 0.2))' }}
-    initial={{ opacity: 0.12, scale: 1 }}
+    initial={{ opacity: 0.72, scale: 1 }}
     animate={{ 
-      opacity: [0.12, 0.2, 0.12],
+      opacity: [0.72, 0.92, 0.72],
       scale: [1, 1.05, 1],
       y: [0, -4, 0],
     }}
@@ -382,9 +382,9 @@ const HeatMapWatermark = ({ delay = 0 }: { delay?: number }) => (
     viewBox="0 0 140 100"
     className="drop-shadow-lg"
     style={{ filter: 'drop-shadow(0 4px 12px rgba(245, 158, 11, 0.2))' }}
-    initial={{ opacity: 0.12, scale: 1 }}
+    initial={{ opacity: 0.72, scale: 1 }}
     animate={{ 
-      opacity: [0.12, 0.2, 0.12],
+      opacity: [0.72, 0.92, 0.72],
       scale: [1, 1.05, 1],
       rotate: [0, 2, 0],
     }}
@@ -440,9 +440,9 @@ const PieChartWatermark = ({ delay = 0 }: { delay?: number }) => (
     viewBox="0 0 100 100"
     className="drop-shadow-lg"
     style={{ filter: 'drop-shadow(0 4px 12px rgba(168, 85, 247, 0.2))' }}
-    initial={{ opacity: 0.12, rotate: 0, scale: 1 }}
+    initial={{ opacity: 0.72, rotate: 0, scale: 1 }}
     animate={{ 
-      opacity: [0.12, 0.2, 0.12],
+      opacity: [0.72, 0.92, 0.72],
       rotate: [0, 360],
       scale: [1, 1.05, 1],
     }}
@@ -497,9 +497,9 @@ const AreaChartWatermark = ({ delay = 0 }: { delay?: number }) => (
     viewBox="0 0 140 85"
     className="drop-shadow-lg"
     style={{ filter: 'drop-shadow(0 4px 12px rgba(236, 72, 153, 0.2))' }}
-    initial={{ opacity: 0.12, scale: 1 }}
+    initial={{ opacity: 0.72, scale: 1 }}
     animate={{ 
-      opacity: [0.12, 0.2, 0.12],
+      opacity: [0.72, 0.92, 0.72],
       y: [0, -6, 0],
       scale: [1, 1.04, 1],
     }}
@@ -563,63 +563,42 @@ const DataScienceWatermarks = memo(() => {
 
   // Optimized watermarks for smooth performance - reduced count on all devices
   const allWatermarks = useMemo(() => [
-    { type: 'bar', x: 2, y: 5, delay: 0 },
-    { type: 'scatter', x: 85, y: 8, delay: 0.1 },
-    { type: 'box', x: 3, y: 70, delay: 0.2 },
-    { type: 'correlation', x: 82, y: 65, delay: 0.3 },
-    { type: 'timeseries', x: 40, y: 2, delay: 0.4 },
-    { type: 'histogram', x: 8, y: 40, delay: 0.5 },
-    { type: 'heat', x: 70, y: 35, delay: 0.6 },
-    { type: 'pie', x: 45, y: 20, delay: 0.7 },
-    { type: 'area', x: 20, y: 55, delay: 0.8 },
-    { type: 'bar', x: 65, y: 50, delay: 0.9 },
-    { type: 'scatter', x: 12, y: 15, delay: 1.0 },
-    { type: 'box', x: 75, y: 20, delay: 1.1 },
-    { type: 'correlation', x: 35, y: 75, delay: 1.2 },
-    { type: 'timeseries', x: 55, y: 10, delay: 1.3 },
-    { type: 'histogram', x: 25, y: 30, delay: 1.4 },
-    { type: 'heat', x: 88, y: 55, delay: 1.5 },
-    { type: 'pie', x: 5, y: 60, delay: 1.6 },
-    { type: 'area', x: 50, y: 45, delay: 1.7 },
+    { type: 'scatter', x: 74, y: 16, delay: 0.2 },
+    { type: 'bar', x: 82, y: 40, delay: 0.45 },
+    { type: 'pie', x: 40, y: 72, delay: 0.7 },
   ], []);
 
-  const watermarks = useMemo(() => 
-    isMobile 
-      ? allWatermarks.filter((_, idx) => idx % 3 === 0).slice(0, 5) 
-      : allWatermarks.filter((_, idx) => idx % 2 === 0).slice(0, 10),
-    [isMobile, allWatermarks]
-  );
+  const watermarks = useMemo(() => (
+    isMobile ? allWatermarks.filter((_, idx) => idx % 2 === 0) : allWatermarks
+  ), [isMobile, allWatermarks]);
 
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{ zIndex: 0, willChange: 'transform', transform: 'translate3d(0,0,0)' }}>
+    <div className="cine-holo-field absolute inset-0 overflow-hidden pointer-events-none" style={{ zIndex: 1 }}>
       {watermarks.map((wm, idx) => {
         const style = {
           position: 'absolute' as const,
           left: `${wm.x}%`,
           top: `${wm.y}%`,
-          zIndex: 0,
-          willChange: 'transform',
-          transform: 'translate3d(0,0,0)',
         };
         switch (wm.type) {
           case 'bar':
-            return <div key={idx} style={style}><BarChartWatermark delay={wm.delay} /></div>;
+            return <div key={idx} className="cine-plate" style={style}><BarChartWatermark delay={wm.delay} /></div>;
           case 'scatter':
-            return <div key={idx} style={style}><ScatterPlotWatermark delay={wm.delay} /></div>;
+            return <div key={idx} className="cine-plate" style={style}><ScatterPlotWatermark delay={wm.delay} /></div>;
           case 'box':
-            return <div key={idx} style={style}><BoxPlotWatermark delay={wm.delay} /></div>;
+            return <div key={idx} className="cine-plate" style={style}><BoxPlotWatermark delay={wm.delay} /></div>;
           case 'correlation':
-            return <div key={idx} style={style}><CorrelationMatrixWatermark delay={wm.delay} /></div>;
+            return <div key={idx} className="cine-plate" style={style}><CorrelationMatrixWatermark delay={wm.delay} /></div>;
           case 'timeseries':
-            return <div key={idx} style={style}><TimeSeriesWatermark delay={wm.delay} /></div>;
+            return <div key={idx} className="cine-plate" style={style}><TimeSeriesWatermark delay={wm.delay} /></div>;
           case 'histogram':
-            return <div key={idx} style={style}><HistogramWatermark delay={wm.delay} /></div>;
+            return <div key={idx} className="cine-plate" style={style}><HistogramWatermark delay={wm.delay} /></div>;
           case 'heat':
-            return <div key={idx} style={style}><HeatMapWatermark delay={wm.delay} /></div>;
+            return <div key={idx} className="cine-plate" style={style}><HeatMapWatermark delay={wm.delay} /></div>;
           case 'pie':
-            return <div key={idx} style={style}><PieChartWatermark delay={wm.delay} /></div>;
+            return <div key={idx} className="cine-plate" style={style}><PieChartWatermark delay={wm.delay} /></div>;
           case 'area':
-            return <div key={idx} style={style}><AreaChartWatermark delay={wm.delay} /></div>;
+            return <div key={idx} className="cine-plate" style={style}><AreaChartWatermark delay={wm.delay} /></div>;
           default:
             return null;
         }
@@ -708,6 +687,7 @@ const Hero = () => {
   return (
     <section className="theme-hero min-h-screen flex items-center relative overflow-hidden pt-24 lg:pt-20">
       <PremiumHeroBackground />
+      <DataScienceWatermarks />
 
       <div className="container mx-auto px-6 relative z-10 py-12 md:py-20 max-w-6xl w-full">
         <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-16 items-center">
@@ -742,7 +722,7 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="pro-hero-photo w-full max-w-[300px]">
+            <div className="pro-hero-photo cine-portrait w-full max-w-[320px]">
               {!imageError ? (
                 <img
                   src={profileImage}
