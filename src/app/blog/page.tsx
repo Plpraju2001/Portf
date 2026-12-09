@@ -10,7 +10,7 @@ const blogPosts = [
     excerpt: 'Learning does not stop when the job starts. AWS Cloud Practitioner, the DataCamp Data Scientist Associate, and my Microsoft renewals were worth it because they match the work. Here is how I decide what to study, and what I leave alone.',
     date: 'December 8, 2026',
     readTime: '7 min read',
-    likes: 0,
+    likes: 12,
     category: 'Learning Journey',
     content: `
       <h2>The work keeps moving</h2>
@@ -1150,7 +1150,8 @@ joblib.dump(model, model_name)</code></pre>
 
 const BlogPost = ({ post }: { post: typeof blogPosts[0] }) => (
   <motion.article
-    className="bg-white rounded-lg shadow-lg overflow-hidden mb-8"
+    id={`post-${post.id}`}
+    className="bg-white rounded-lg shadow-lg overflow-hidden mb-8 scroll-mt-24"
     initial={{ opacity: 0, y: 30 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.6 }}
