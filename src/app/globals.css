@@ -253,6 +253,139 @@ body {
   display: none;
 }
 
+.apple-stage {
+  position: relative;
+  width: min(100%, 520px);
+  aspect-ratio: 4 / 5;
+  border-radius: 40px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 32%, #ffffff 0%, #f0f0f3 48%, #e4e4e9 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 30px 70px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.apple-stage-glow {
+  position: absolute;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 68%);
+}
+
+.apple-stage-photo {
+  position: relative;
+  width: 74%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.16);
+}
+
+.apple-stage-fallback {
+  font-size: 4rem;
+  font-weight: 600;
+  color: #6e6e73;
+}
+
+.apple-mosaic {
+  padding: 8px 20px 28px;
+  background: #fbfbfd;
+}
+
+.apple-mosaic-grid {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 12px;
+}
+
+.apple-tile {
+  border-radius: 28px;
+  min-height: 460px;
+  padding: 36px 36px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.apple-tile-dark {
+  background: #000000;
+  color: #f5f5f7;
+}
+
+.apple-tile-light {
+  background: #f5f5f7;
+  color: #1d1d1f;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.apple-kicker {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #6e6e73;
+  margin-bottom: 10px;
+}
+
+.apple-kicker-light {
+  color: #a1a1a6;
+}
+
+.apple-tile-title {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.apple-tile-title-dark {
+  color: #1d1d1f;
+}
+
+.apple-tile-copy {
+  margin-top: 12px;
+  max-width: 28rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.apple-tile-copy-light {
+  color: #a1a1a6;
+}
+
+.apple-mark {
+  width: 100%;
+  height: auto;
+  margin-top: 12px;
+}
+
+.apple-mark-orbit {
+  width: min(100%, 280px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 800px) {
+  .apple-mosaic-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .apple-tile {
+    min-height: 380px;
+    padding: 28px 24px 12px;
+  }
+
+  .apple-stage {
+    border-radius: 28px;
+  }
+}
+
 .pro-section-rule-left {
   margin-left: 0;
   margin-right: auto;

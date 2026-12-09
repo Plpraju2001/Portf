@@ -13,6 +13,7 @@ import {
   SectionShell,
   SectionHeader,
 } from './components/PremiumLayout';
+import { PortraitStage, StudioMosaic } from './components/StudioGraphics';
 
 // Professional Data Science Visualization Components - Large, Visible, Immediate
 const BarChartWatermark = ({ delay = 0 }: { delay?: number }) => (
@@ -719,23 +720,15 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="pro-hero-photo w-full max-w-[420px]">
-              {!imageError ? (
-                <img
-                  src={profileImage}
-                  alt="Lakshmipathiraju Pericharla"
-                  width={300}
-                  height={300}
-                  className="pro-hero-photo-img"
-                  onError={() => setImageError(true)}
-                  loading="eager"
-                />
-              ) : (
-                <div className="pro-hero-photo-img bg-slate-200 flex items-center justify-center text-4xl font-semibold text-slate-500">
-                  LP
-                </div>
-              )}
-            </div>
+            {!imageError ? (
+              <PortraitStage
+                src={profileImage}
+                alt="Lakshmipathiraju Pericharla"
+                onError={() => setImageError(true)}
+              />
+            ) : (
+              <div className="apple-stage apple-stage-fallback">LP</div>
+            )}
             <div className="pro-hero-photo-cap text-center lg:text-right mt-5 w-full max-w-[400px]">
               <p className="text-sm font-semibold text-[#1d1d1f] leading-snug">
                 General Dynamics Information Technology
@@ -1543,6 +1536,7 @@ export default function Home() {
     <div className="min-h-screen bg-[#fbfbfd]">
       <Header />
       <Hero />
+      <StudioMosaic />
       <About />
       <PersonalInterests />
       <Projects />
