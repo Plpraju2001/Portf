@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 const links = [
   ['About', '/#about'],
   ['Projects', '/#projects'],
@@ -11,15 +13,15 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <a href="/" className="site-brand">
+        <Link href="/" className="site-brand">
           <span className="site-name">Lakshmipathiraju Pericharla</span>
           <span className="site-role">Data Scientist</span>
-        </a>
+        </Link>
         <nav className="site-nav" aria-label="Site">
           {links.map(([label, href]) => (
-            <a key={href} href={href}>
+            <Link key={href} href={href}>
               {label}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="site-social">
