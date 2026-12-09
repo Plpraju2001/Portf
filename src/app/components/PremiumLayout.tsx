@@ -3,7 +3,6 @@
 import { memo, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { CinematicField } from './AdvancedVisuals';
 export type SectionTheme = 'hero' | 'light' | 'frost' | 'dark' | 'mesh' | 'ink';
 
 const themeShell: Record<SectionTheme, string> = {
@@ -21,61 +20,9 @@ export const PremiumSectionBackground = memo(({ theme }: { theme: SectionTheme }
 
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
-      {theme === 'light' && (
-        <>
-          <div className="absolute inset-0 premium-grid opacity-[0.35]" />
-          <div className="cine-shafts cine-shafts-soft" />
-          <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-to-b from-sky-200/50 to-transparent rounded-full blur-3xl" />
-        </>
-      )}
-      {theme === 'frost' && (
-        <>
-          <div className="absolute inset-0 bg-gradient-to-br from-[#f5f5f7] via-white to-blue-50/40" />
-          <div className="cine-shafts cine-shafts-soft" />
-          <div className="absolute inset-0 premium-grid opacity-25" />
-          <motion.div
-            className="absolute top-1/4 -right-20 w-[420px] h-[420px] rounded-full bg-purple-200/30 blur-3xl"
-            animate={{ x: [0, -30, 0], y: [0, 20, 0] }}
-            transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-          />
-        </>
-      )}
-      {theme === 'dark' && (
-        <>
-          <div className="absolute inset-0 theme-dark-gradient" />
-          <CinematicField variant="dark" />
-          <div className="cine-shafts cine-shafts-dark" />
-          <div className="absolute inset-0 premium-grid-light opacity-[0.07]" />
-          <div className="cine-vignette cine-vignette-dark" />
-        </>
-      )}
-      {theme === 'mesh' && (
-        <>
-          <div className="absolute inset-0 theme-mesh-gradient" />
-          <div className="cine-shafts cine-shafts-soft" />
-          <div className="absolute inset-0 premium-grid opacity-20" />
-          <motion.div
-            className="absolute top-1/3 left-0 w-[500px] h-[500px] rounded-full bg-cyan-200/25 blur-3xl"
-            animate={{ x: [0, 40, 0] }}
-            transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
-          />
-          <motion.div
-            className="absolute bottom-1/4 right-0 w-[450px] h-[450px] rounded-full bg-violet-200/25 blur-3xl"
-            animate={{ x: [0, -35, 0] }}
-            transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
-          />
-        </>
-      )}
-      {theme === 'ink' && (
-        <>
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0b1220] via-[#101828] to-[#070b14]" />
-          <CinematicField variant="dark" />
-          <div className="cine-shafts cine-shafts-dark" />
-          <div className="absolute inset-0 premium-grid-light opacity-[0.05]" />
-          <div className="cine-vignette cine-vignette-dark" />
-          <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-sky-300/40 to-transparent" />
-        </>
-      )}
+      <div className="absolute inset-0 bg-[#0c0c0e]" />
+      <div className="absolute inset-0 elegant-grid" />
+      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
     </div>
   );
 });
@@ -84,23 +31,8 @@ PremiumSectionBackground.displayName = 'PremiumSectionBackground';
 export const PremiumHeroBackground = memo(() => (
   <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
     <div className="absolute inset-0 theme-hero-gradient" />
-    <CinematicField variant="dark" />
-    <div className="cine-shafts cine-shafts-dark" />
-    <div className="cine-beam" />
-    <div className="cine-beam cine-beam-2" />
-    <div className="cine-orbit" aria-hidden />
-    <div className="absolute inset-0 premium-grid-light opacity-[0.08]" />
-    <motion.div
-      className="absolute top-[8%] right-[8%] w-[46vw] max-w-[620px] h-[46vw] max-h-[620px] rounded-full bg-sky-400/25 blur-[90px]"
-      animate={{ scale: [1, 1.12, 1], opacity: [0.55, 0.9, 0.55] }}
-      transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-    />
-    <motion.div
-      className="absolute bottom-[-8%] left-[6%] w-[40vw] max-w-[520px] h-[40vw] max-h-[520px] rounded-full bg-violet-500/20 blur-[90px]"
-      animate={{ scale: [1, 1.08, 1], opacity: [0.4, 0.7, 0.4] }}
-      transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-    />
-    <div className="cine-vignette cine-vignette-dark" />
+    <div className="absolute inset-0 elegant-grid" />
+    <div className="elegant-frame" />
   </div>
 ));
 PremiumHeroBackground.displayName = 'PremiumHeroBackground';
@@ -136,7 +68,7 @@ export const SectionHeader = memo(({
   eyebrow,
   title,
   subtitle,
-  light = false,
+  light = true,
 }: {
   eyebrow?: string;
   title: string;
@@ -150,10 +82,9 @@ export const SectionHeader = memo(({
     viewport={{ once: true, margin: '-60px' }}
     className="text-center mb-14 md:mb-20"
   >
-    {eyebrow && <p className={`premium-eyebrow mb-4 ${light ? 'text-blue-300' : ''}`}>{eyebrow}</p>}
-    <h2 className={`premium-display ${light ? 'text-white' : 'text-[#1d1d1f]'}`}>{title}</h2>
-    {!light && <div className="pro-section-rule" />}
-    {light && <div className="pro-section-rule bg-blue-400/60 mx-auto" />}
+    {eyebrow && <p className="premium-eyebrow mb-4">{eyebrow}</p>}
+    <h2 className={`premium-display ${light ? 'text-[#f4f1ea]' : 'text-[#1d1d1f]'}`}>{title}</h2>
+    <div className="pro-section-rule" />
     {subtitle && (
       <p className={`premium-subdisplay max-w-2xl mx-auto mt-5 ${light ? 'text-gray-400' : 'text-[#86868b]'}`}>
         {subtitle}

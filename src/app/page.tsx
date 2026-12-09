@@ -628,8 +628,8 @@ const Header = () => {
 
   return (
     <motion.header 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled ? 'premium-glass-nav shadow-sm' : 'nav-on-film'
+      className={`fixed top-0 left-0 right-0 z-50 nav-on-film transition-all duration-500 ${
+        isScrolled ? 'nav-dark-solid' : ''
       }`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
@@ -686,7 +686,6 @@ const Hero = () => {
   return (
     <section className="theme-hero cine-hero min-h-screen flex items-center relative overflow-hidden pt-24 lg:pt-20">
       <PremiumHeroBackground />
-      <DataScienceWatermarks />
 
       <div className="container mx-auto px-6 relative z-10 py-12 md:py-20 max-w-6xl w-full">
         <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-16 items-center">
@@ -742,7 +741,7 @@ const Hero = () => {
               <p className="text-sm font-semibold text-white leading-snug">
                 General Dynamics Information Technology
               </p>
-              <p className="text-sm text-sky-300 font-medium mt-1">Data Scientist</p>
+              <p className="text-sm font-medium mt-1 text-[#d6c4a3]">Data Scientist</p>
               <p className="text-xs text-slate-300 mt-1">Massachusetts, United States · Remote</p>
             </div>
           </motion.div>
@@ -886,27 +885,12 @@ const ProjectCard = ({ repo, index, getLanguageColor, formatDate }: { repo: Repo
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {/* Glowing border on hover */}
       <motion.div
-        className="absolute inset-0 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 rounded-xl pointer-events-none"
+        className="absolute inset-0 rounded-xl pointer-events-none border border-transparent"
         initial={{ opacity: 0 }}
-        animate={{ opacity: isHovered ? 0.1 : 0 }}
+        animate={{ opacity: isHovered ? 1 : 0 }}
         transition={{ duration: 0.3 }}
-      />
-      
-      {/* Animated gradient overlay */}
-      <motion.div
-        className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-100/50 to-purple-100/50 rounded-bl-full pointer-events-none"
-        animate={{
-          scale: [1, 1.2, 1],
-          opacity: [0.3, 0.5, 0.3],
-        }}
-        transition={{
-          duration: 4,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: index * 0.3,
-        }}
+        style={{ borderColor: 'rgba(214, 196, 163, 0.35)' }}
       />
       
       <div className="p-6">
@@ -1258,7 +1242,7 @@ const Experience = () => {
                 <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-4 gap-2">
                   <div>
                     <h3 className="text-xl font-semibold text-white">{exp.title}</h3>
-                    <p className="text-blue-300 font-medium">{exp.company}</p>
+                    <p className="font-medium text-[#d6c4a3]">{exp.company}</p>
                     {exp.location && <p className="text-gray-400 text-sm mt-1">{exp.location}</p>}
                   </div>
                   <span className="text-gray-400 text-sm whitespace-nowrap">{exp.period}</span>
@@ -1266,7 +1250,7 @@ const Experience = () => {
                 <ul className="space-y-2">
                   {exp.achievements.map((achievement, idx) => (
                     <li key={idx} className="text-gray-300 leading-relaxed flex items-start text-sm">
-                      <span className="text-blue-400 mr-2 mt-1">•</span>
+                      <span className="mr-2 mt-1 text-[#d6c4a3]">•</span>
                       <span dangerouslySetInnerHTML={{ __html: achievement.replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-medium">$1</strong>') }} />
                     </li>
                   ))}
@@ -1486,7 +1470,7 @@ const Contact = () => (
             viewport={{ once: true }}
           >
             <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg className="w-5 h-5 text-blue-300" fill="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 text-[#d6c4a3]" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
               </svg>
             </div>
@@ -1522,11 +1506,11 @@ const Contact = () => (
 );
 
 const Footer = () => (
-  <footer className="bg-white border-t border-black/[0.06] py-12">
+  <footer className="bg-[#0c0c0e] border-t border-white/10 py-12">
     <div className="container mx-auto px-6 max-w-6xl">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-8">
         <div>
-          <p className="text-sm font-semibold text-[#1d1d1f]">Lakshmipathiraju Pericharla</p>
+          <p className="text-sm font-semibold text-[#f4f1ea]">Lakshmipathiraju Pericharla</p>
           <p className="text-xs text-[#86868b] mt-1">Data Scientist · Healthcare Analytics · ML Production</p>
         </div>
         <div className="flex flex-wrap gap-x-6 gap-y-2">
@@ -1558,7 +1542,7 @@ const Footer = () => (
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#fafafa]">
+    <div className="elegant-dark min-h-screen bg-[#0c0c0e]">
       <ScrollProgressBar />
       <Header />
       <Hero />

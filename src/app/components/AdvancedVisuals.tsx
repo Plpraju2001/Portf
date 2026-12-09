@@ -10,7 +10,7 @@ export const ScrollProgressBar = memo(() => {
 
   return (
     <motion.div
-      className="fixed top-0 left-0 right-0 h-[2px] z-[100] origin-left bg-[#0066cc]"
+      className="fixed top-0 left-0 right-0 h-[2px] z-[100] origin-left bg-[#d6c4a3]"
       style={{ scaleX }}
     />
   );
