@@ -1358,12 +1358,12 @@ const Education = () => (
               <p className="text-sm text-[#86868b]">DataCamp · Jul 2026</p>
             </a>
             {[
-              { name: 'AWS Certified Cloud Practitioner', org: 'Amazon Web Services' },
-              { name: 'Azure Database Administrator Associate', org: 'Microsoft' },
-              { name: 'Power BI Data Analyst Associate', org: 'Microsoft' },
+              { name: 'AWS Certified Cloud Practitioner', org: 'Amazon Web Services (AWS)' },
+              { name: 'Microsoft Certified: Power BI Data Analyst Associate', org: 'Microsoft' },
+              { name: 'Microsoft Certified: Azure Database Administrator Associate', org: 'Microsoft' },
             ].map((cert) => (
               <div key={cert.name} className="premium-card p-5 text-center">
-                <h4 className="font-semibold text-[#1d1d1f] mb-1 text-sm">{cert.name}</h4>
+                <h4 className="font-semibold text-[#1d1d1f] mb-1">{cert.name}</h4>
                 <p className="text-sm text-[#86868b]">{cert.org}</p>
               </div>
             ))}
