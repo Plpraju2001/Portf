@@ -29,9 +29,9 @@ export const metadata: Metadata = {
     url: "https://plpraju.com",
     images: [
       {
-        url: "https://plpraju.com/profile_picture.jpg",
-        width: 900,
-        height: 900,
+        url: "https://plpraju.com/profile_portrait.svg?v=1",
+        width: 400,
+        height: 400,
         alt: "Lakshmipathiraju Pericharla",
       },
     ],

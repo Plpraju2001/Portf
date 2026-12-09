@@ -681,7 +681,7 @@ const Header = () => {
 
 const Hero = () => {
   const [imageError, setImageError] = useState(false);
-  const profileImage = '/profile_picture.jpg?v=4';
+  const profileImage = '/profile_portrait.svg?v=1';
 
   return (
     <section className="theme-hero cine-hero min-h-screen flex items-center relative overflow-hidden pt-24 lg:pt-20">
@@ -721,7 +721,7 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="pro-hero-photo cine-portrait w-full max-w-[360px]">
+            <div className="pro-hero-photo cine-portrait w-full max-w-[400px]">
               {!imageError ? (
                 <img
                   src={profileImage}
@@ -738,7 +738,7 @@ const Hero = () => {
                 </div>
               )}
             </div>
-            <div className="pro-hero-photo-cap text-center lg:text-right mt-5 w-full max-w-[300px]">
+            <div className="pro-hero-photo-cap text-center lg:text-right mt-5 w-full max-w-[400px]">
               <p className="text-sm font-semibold text-white leading-snug">
                 General Dynamics Information Technology
               </p>
