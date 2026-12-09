@@ -1,7 +1,6 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import Link from 'next/link';
 
 const blogPosts = [
   {
@@ -1205,30 +1204,6 @@ const blogParticles = Array.from({ length: 20 }, (_, i) => ({
 export default function Blog() {
   return (
     <div className="min-h-screen bg-gray-50 relative">
-      {/* Header */}
-      <motion.header 
-        className="bg-white shadow-sm"
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-      >
-        <div className="container mx-auto px-6 py-4">
-          <div className="flex justify-between items-center">
-            <Link href="/" className="text-2xl font-bold text-gray-800 hover:text-blue-600 transition-colors">
-              Lakshmipathiraju
-            </Link>
-            <nav className="hidden md:flex space-x-8">
-              <Link href="/" className="text-gray-700 hover:text-blue-600 transition-colors">Home</Link>
-              <Link href="/#about" className="text-gray-700 hover:text-blue-600 transition-colors">About</Link>
-              <Link href="/#projects" className="text-gray-700 hover:text-blue-600 transition-colors">Projects</Link>
-              <Link href="/#experience" className="text-gray-700 hover:text-blue-600 transition-colors">Experience</Link>
-              <Link href="/blog" className="text-blue-600 font-semibold">Blog</Link>
-              <Link href="/#contact" className="text-gray-700 hover:text-blue-600 transition-colors">Contact</Link>
-            </nav>
-          </div>
-        </div>
-      </motion.header>
-
       {/* Hero Section */}
       <section className="py-20 bg-gradient-to-r from-blue-600 to-purple-600 text-white">
         <div className="container mx-auto px-6 text-center">
