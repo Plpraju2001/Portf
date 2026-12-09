@@ -1550,6 +1550,16 @@ body::after {
   border-color: rgba(255, 255, 255, 0.08);
 }
 
+#about,
+#projects,
+#experience,
+#education,
+#contact,
+#blog,
+#interests {
+  scroll-margin-top: 6.75rem;
+}
+
 .site-header {
   position: sticky;
   top: 0;
@@ -1626,4 +1636,130 @@ body::after {
 .site-social svg {
   width: 1.65rem;
   height: 1.65rem;
+}
+
+@media (max-width: 800px) {
+  .site-header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand social"
+      "nav nav";
+    align-items: center;
+    padding: 0.7rem 1rem 0.5rem;
+    gap: 0.35rem 0.6rem;
+  }
+
+  .site-brand {
+    grid-area: brand;
+    min-width: 0;
+  }
+
+  .site-social {
+    grid-area: social;
+    align-self: start;
+    margin-top: 0.15rem;
+  }
+
+  .site-nav {
+    grid-area: nav;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 0.3rem 0.85rem;
+  }
+
+  .site-name {
+    font-size: 1.3rem;
+    line-height: 1.12;
+  }
+
+  .site-role {
+    margin-top: 0.08rem;
+    font-size: 0.9rem;
+  }
+
+  .site-nav a {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .site-social svg {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+
+  .theme-hero {
+    min-height: 0;
+    padding-top: 0.25rem;
+  }
+
+  .theme-hero .container {
+    padding-top: 0.75rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .theme-hero .grid {
+    gap: 1.15rem;
+  }
+
+  .apple-stage {
+    width: min(68vw, 250px);
+    aspect-ratio: 1;
+  }
+
+  .apple-stage-photo {
+    width: 84%;
+  }
+
+  .premium-hero-title {
+    font-size: 2.35rem;
+    line-height: 1.05;
+  }
+
+  .premium-hero-subtitle {
+    font-size: 1.05rem;
+  }
+
+  .apple-tile {
+    min-height: 300px;
+    padding: 24px 20px 8px;
+  }
+
+  .apple-tile-title {
+    font-size: 2rem;
+  }
+
+  section.py-24 {
+    padding-top: 3.25rem;
+    padding-bottom: 3.25rem;
+  }
+
+  .text-5xl {
+    font-size: 2.15rem;
+    line-height: 1.15;
+  }
+
+  .blog-content,
+  .blog-content p,
+  .blog-content li,
+  .blog-content h2 {
+    overflow-wrap: break-word;
+  }
+
+  .blog-content pre,
+  .blog-content img,
+  .blog-content table,
+  .blog-content iframe {
+    max-width: 100%;
+  }
+
+  #about,
+  #projects,
+  #experience,
+  #education,
+  #contact,
+  #blog,
+  #interests {
+    scroll-margin-top: 9.5rem;
+  }
 }
