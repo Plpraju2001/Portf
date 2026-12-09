@@ -1298,7 +1298,9 @@ const Blog = () => {
             </div>
 
             <p className="text-xs font-semibold uppercase tracking-wider text-[#0071e3] mb-2">Latest · {latestPost.date}</p>
-            <h3 className="text-2xl font-semibold text-[#1d1d1f] mb-3">&ldquo;{latestPost.title}&rdquo;</h3>
+            <h3 className="text-2xl font-semibold text-[#1d1d1f] mb-3">
+              <a href={`/blog#post-${latestPost.id}`}>&ldquo;{latestPost.title}&rdquo;</a>
+            </h3>
             <p className="text-[#424245] mb-6 leading-relaxed">{latestPost.excerpt}</p>
             
             <div className="flex items-center justify-between flex-wrap gap-4">
@@ -1311,7 +1313,7 @@ const Blog = () => {
                   {latestPost.likes} likes
                 </span>
               </div>
-              <PremiumButton href="/blog">Read article</PremiumButton>
+              <PremiumButton href={`/blog#post-${latestPost.id}`}>Read article</PremiumButton>
             </div>
           </motion.div>
         </div>

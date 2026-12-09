@@ -5,7 +5,7 @@ export const blogPosts = [
     excerpt: 'Learning does not stop when the job starts. AWS Cloud Practitioner, the DataCamp Data Scientist Associate, and my Microsoft renewals were worth it because they match the work. Here is how I decide what to study, and what I leave alone.',
     date: 'December 8, 2026',
     readTime: '7 min read',
-    likes: 0,
+    likes: 12,
     category: 'Learning Journey',
   },
   {

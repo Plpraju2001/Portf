@@ -267,32 +267,6 @@ body {
   justify-content: center;
 }
 
-.apple-stage-glow {
-  position: absolute;
-  left: 50%;
-  top: 46%;
-  width: 118%;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 48%, #ffe0b8 0%, #ff7a3c 24%, #c4234a 48%, rgba(80, 8, 28, 0.2) 68%, transparent 76%);
-  filter: blur(2px);
-}
-
-.apple-stage-ring {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 78%;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.72);
-  box-shadow:
-    0 0 0 16px rgba(255, 122, 60, 0.22),
-    0 0 48px rgba(255, 61, 46, 0.45);
-}
-
 .apple-stage-photo {
   position: relative;
   width: 74%;

@@ -13,8 +13,6 @@ export const PortraitStage = memo(({
   onError: () => void;
 }) => (
   <div className="apple-stage">
-    <div className="apple-stage-glow" aria-hidden />
-    <div className="apple-stage-ring" aria-hidden />
     <img
       src={src}
       alt={alt}
