@@ -14,6 +14,7 @@ export const PortraitStage = memo(({
 }) => (
   <div className="apple-stage">
     <div className="apple-stage-glow" aria-hidden />
+    <div className="apple-stage-ring" aria-hidden />
     <img
       src={src}
       alt={alt}
@@ -28,29 +29,47 @@ export const PortraitStage = memo(({
 PortraitStage.displayName = 'PortraitStage';
 
 const SignalMark = () => (
-  <svg className="apple-mark" viewBox="0 0 640 280" fill="none" aria-hidden>
+  <svg className="apple-mark" viewBox="0 0 640 300" fill="none" aria-hidden>
+    <defs>
+      <linearGradient id="signalRibbon" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0%" stopColor="#ffe3b8" />
+        <stop offset="42%" stopColor="#ff7a3c" />
+        <stop offset="100%" stopColor="#ff2d55" />
+      </linearGradient>
+      <filter id="signalGlow" x="-15%" y="-50%" width="130%" height="200%">
+        <feGaussianBlur stdDeviation="10" />
+      </filter>
+    </defs>
     <path
-      d="M20 230 C 90 230, 130 168, 190 142 S 300 48, 370 78 S 500 176, 620 46"
-      stroke="white"
-      strokeWidth="2.25"
+      d="M-20 255 C 90 255, 150 150, 230 132 S 370 28, 440 72 S 560 220, 680 64"
+      stroke="url(#signalRibbon)"
+      strokeWidth="34"
+      strokeLinecap="round"
+      filter="url(#signalGlow)"
+      opacity="0.9"
+    />
+    <path
+      d="M-20 255 C 90 255, 150 150, 230 132 S 370 28, 440 72 S 560 220, 680 64"
+      stroke="url(#signalRibbon)"
+      strokeWidth="12"
       strokeLinecap="round"
     />
-    <circle cx="370" cy="78" r="5" fill="white" />
+    <circle cx="440" cy="72" r="9" fill="#ffffff" />
   </svg>
 );
 
 const OrbitMark = () => (
   <svg className="apple-mark apple-mark-orbit" viewBox="0 0 320 320" fill="none" aria-hidden>
-    <circle cx="160" cy="160" r="118" stroke="#1d1d1f" strokeWidth="1.25" opacity="0.35" />
-    <circle cx="160" cy="160" r="86" stroke="#1d1d1f" strokeWidth="1.25" opacity="0.55" />
-    <circle cx="160" cy="160" r="52" stroke="#1d1d1f" strokeWidth="1.25" />
+    <circle cx="160" cy="160" r="126" stroke="rgba(255,255,255,0.22)" strokeWidth="12" />
+    <circle cx="160" cy="160" r="82" stroke="#ffb086" strokeWidth="16" />
     <path
-      d="M160 42 A118 118 0 0 1 268 196"
-      stroke="#1d1d1f"
-      strokeWidth="6"
+      d="M160 22 A138 138 0 0 1 292 198"
+      stroke="#ff4d2e"
+      strokeWidth="20"
       strokeLinecap="round"
     />
-    <circle cx="160" cy="160" r="4" fill="#1d1d1f" />
+    <circle cx="160" cy="160" r="22" fill="#ff7a3c" />
+    <circle cx="160" cy="160" r="8" fill="#ffffff" />
   </svg>
 );
 
@@ -82,8 +101,8 @@ export const StudioMosaic = memo(() => (
         transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
       >
         <div>
-          <p className="apple-kicker">Practice</p>
-          <h2 className="apple-tile-title apple-tile-title-dark">Measure. Train. Deploy.</h2>
+          <p className="apple-kicker apple-kicker-light">Practice</p>
+          <h2 className="apple-tile-title">Measure. Train. Deploy.</h2>
         </div>
         <OrbitMark />
       </motion.article>

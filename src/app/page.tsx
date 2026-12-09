@@ -1533,7 +1533,7 @@ const Footer = () => (
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#fbfbfd]">
+    <div className="solid-dark min-h-screen bg-black">
       <Header />
       <Hero />
       <StudioMosaic />
