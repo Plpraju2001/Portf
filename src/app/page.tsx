@@ -5,7 +5,6 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { getLatestBlogPost } from './blog/blogData';
 import {
-  ScrollProgressBar,
   HeroStatPills,
 } from './components/AdvancedVisuals';
 import {
@@ -628,8 +627,8 @@ const Header = () => {
 
   return (
     <motion.header 
-      className={`fixed top-0 left-0 right-0 z-50 nav-on-film transition-all duration-500 ${
-        isScrolled ? 'nav-dark-solid' : ''
+      className={`fixed top-0 left-0 right-0 z-50 premium-glass-nav transition-all duration-500 ${
+        isScrolled ? 'shadow-sm' : ''
       }`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
@@ -684,7 +683,7 @@ const Hero = () => {
   const profileImage = '/profile_portrait.svg?v=1';
 
   return (
-    <section className="theme-hero cine-hero min-h-screen flex items-center relative overflow-hidden pt-24 lg:pt-20">
+    <section className="theme-hero min-h-screen flex items-center relative overflow-hidden pt-24 lg:pt-20">
       <PremiumHeroBackground />
 
       <div className="container mx-auto px-6 relative z-10 py-12 md:py-20 max-w-6xl w-full">
@@ -698,19 +697,19 @@ const Hero = () => {
             <p className="premium-eyebrow mb-5">Data Scientist · ML Production · Healthcare Analytics</p>
             <h1 className="premium-hero-title mb-5">
               Lakshmipathiraju<br className="hidden sm:block" />
-              <span className="gradient-text"> Pericharla</span>
+              <span> Pericharla</span>
             </h1>
             <p className="premium-hero-subtitle mb-5 max-w-xl mx-auto lg:mx-0">
               Production machine learning and analytics at enterprise scale.
             </p>
-            <p className="text-base text-slate-300 max-w-xl mx-auto lg:mx-0 mb-2 leading-relaxed">
+            <p className="text-base text-[#6e6e73] max-w-xl mx-auto lg:mx-0 mb-2 leading-relaxed">
               Five years building end-to-end ML systems — currently at GDIT delivering healthcare analytics
               with Python, SQL, Snowflake, and Databricks.
             </p>
             <HeroStatPills />
             <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start mt-8">
               <PremiumButton href="#projects">View work</PremiumButton>
-              <PremiumButton href="#contact" variant="secondary" light>Contact</PremiumButton>
+              <PremiumButton href="#contact" variant="secondary">Contact</PremiumButton>
             </div>
           </motion.div>
 
@@ -720,7 +719,7 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="pro-hero-photo cine-portrait w-full max-w-[400px]">
+            <div className="pro-hero-photo w-full max-w-[420px]">
               {!imageError ? (
                 <img
                   src={profileImage}
@@ -738,11 +737,11 @@ const Hero = () => {
               )}
             </div>
             <div className="pro-hero-photo-cap text-center lg:text-right mt-5 w-full max-w-[400px]">
-              <p className="text-sm font-semibold text-white leading-snug">
+              <p className="text-sm font-semibold text-[#1d1d1f] leading-snug">
                 General Dynamics Information Technology
               </p>
-              <p className="text-sm font-medium mt-1 text-[#d6c4a3]">Data Scientist</p>
-              <p className="text-xs text-slate-300 mt-1">Massachusetts, United States · Remote</p>
+              <p className="text-sm font-medium mt-1 text-[#0071e3]">Data Scientist</p>
+              <p className="text-xs text-[#6e6e73] mt-1">Massachusetts, United States · Remote</p>
             </div>
           </motion.div>
         </div>
@@ -1242,7 +1241,7 @@ const Experience = () => {
                 <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-4 gap-2">
                   <div>
                     <h3 className="text-xl font-semibold text-white">{exp.title}</h3>
-                    <p className="font-medium text-[#d6c4a3]">{exp.company}</p>
+                    <p className="font-medium text-[#f5f5f7]">{exp.company}</p>
                     {exp.location && <p className="text-gray-400 text-sm mt-1">{exp.location}</p>}
                   </div>
                   <span className="text-gray-400 text-sm whitespace-nowrap">{exp.period}</span>
@@ -1250,7 +1249,7 @@ const Experience = () => {
                 <ul className="space-y-2">
                   {exp.achievements.map((achievement, idx) => (
                     <li key={idx} className="text-gray-300 leading-relaxed flex items-start text-sm">
-                      <span className="mr-2 mt-1 text-[#d6c4a3]">•</span>
+                      <span className="mr-2 mt-1 text-[#86868b]">•</span>
                       <span dangerouslySetInnerHTML={{ __html: achievement.replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-medium">$1</strong>') }} />
                     </li>
                   ))}
@@ -1453,64 +1452,63 @@ const Education = () => (
 
 
 const Contact = () => (
-  <SectionShell id="contact" theme="ink">
+  <SectionShell id="contact" theme="frost">
       <SectionHeader
         eyebrow="Contact"
         title="Get in touch"
         subtitle="Open to new opportunities and collaborations on complex data challenges."
-        light
       />
 
       <div className="max-w-3xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
           <motion.div
-            className="premium-card-dark p-8 text-center"
+            className="premium-card p-8 text-center"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg className="w-5 h-5 text-[#d6c4a3]" fill="currentColor" viewBox="0 0 24 24">
+            <div className="w-12 h-12 bg-[#f5f5f7] rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg className="w-5 h-5 text-[#1d1d1f]" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
               </svg>
             </div>
-            <h3 className="text-lg font-semibold text-white mb-2">Email</h3>
+            <h3 className="text-lg font-semibold text-[#1d1d1f] mb-2">Email</h3>
             <p className="text-gray-400 text-sm mb-4">raju.perich@gmail.com</p>
             <PremiumButton href="mailto:raju.perich@gmail.com">Send email</PremiumButton>
           </motion.div>
 
           <motion.div
-            className="premium-card-dark p-8 text-center"
+            className="premium-card p-8 text-center"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
             viewport={{ once: true }}
           >
-            <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg className="w-5 h-5 text-emerald-300" fill="currentColor" viewBox="0 0 24 24">
+            <div className="w-12 h-12 bg-[#f5f5f7] rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg className="w-5 h-5 text-[#1d1d1f]" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
               </svg>
             </div>
-            <h3 className="text-lg font-semibold text-white mb-2">Phone</h3>
+            <h3 className="text-lg font-semibold text-[#1d1d1f] mb-2">Phone</h3>
             <p className="text-gray-400 text-sm mb-4">408-664-0364</p>
-            <PremiumButton href="tel:+14086640364" variant="secondary" light>Call now</PremiumButton>
+            <PremiumButton href="tel:+14086640364" variant="secondary">Call now</PremiumButton>
           </motion.div>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <PremiumButton href="https://linkedin.com/in/pericharla2k1" variant="secondary" light>LinkedIn</PremiumButton>
-          <PremiumButton href="https://linkedin.com/in/pericharla2k1/details/certifications/" variant="secondary" light>Certifications</PremiumButton>
+          <PremiumButton href="https://linkedin.com/in/pericharla2k1" variant="secondary">LinkedIn</PremiumButton>
+          <PremiumButton href="https://linkedin.com/in/pericharla2k1/details/certifications/" variant="secondary">Certifications</PremiumButton>
         </div>
       </div>
   </SectionShell>
 );
 
 const Footer = () => (
-  <footer className="bg-[#0c0c0e] border-t border-white/10 py-12">
+  <footer className="bg-[#f5f5f7] border-t border-black/[0.06] py-12">
     <div className="container mx-auto px-6 max-w-6xl">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-8">
         <div>
-          <p className="text-sm font-semibold text-[#f4f1ea]">Lakshmipathiraju Pericharla</p>
+          <p className="text-sm font-semibold text-[#1d1d1f]">Lakshmipathiraju Pericharla</p>
           <p className="text-xs text-[#86868b] mt-1">Data Scientist · Healthcare Analytics · ML Production</p>
         </div>
         <div className="flex flex-wrap gap-x-6 gap-y-2">
@@ -1542,8 +1540,7 @@ const Footer = () => (
 
 export default function Home() {
   return (
-    <div className="elegant-dark min-h-screen bg-[#0c0c0e]">
-      <ScrollProgressBar />
+    <div className="min-h-screen bg-[#fbfbfd]">
       <Header />
       <Hero />
       <About />

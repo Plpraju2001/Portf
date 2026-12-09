@@ -18,11 +18,16 @@ const themeShell: Record<SectionTheme, string> = {
 export const PremiumSectionBackground = memo(({ theme }: { theme: SectionTheme }) => {
   if (theme === 'hero') return <PremiumHeroBackground />;
 
+  const wash =
+    theme === 'dark'
+      ? '#000000'
+      : theme === 'frost' || theme === 'ink'
+        ? '#f5f5f7'
+        : '#fbfbfd';
+
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
-      <div className="absolute inset-0 bg-[#0c0c0e]" />
-      <div className="absolute inset-0 elegant-grid" />
-      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+      <div className="absolute inset-0" style={{ background: wash }} />
     </div>
   );
 });
@@ -30,9 +35,7 @@ PremiumSectionBackground.displayName = 'PremiumSectionBackground';
 
 export const PremiumHeroBackground = memo(() => (
   <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
-    <div className="absolute inset-0 theme-hero-gradient" />
-    <div className="absolute inset-0 elegant-grid" />
-    <div className="elegant-frame" />
+    <div className="absolute inset-0 bg-[#fbfbfd]" />
   </div>
 ));
 PremiumHeroBackground.displayName = 'PremiumHeroBackground';
@@ -68,7 +71,7 @@ export const SectionHeader = memo(({
   eyebrow,
   title,
   subtitle,
-  light = true,
+  light = false,
 }: {
   eyebrow?: string;
   title: string;
